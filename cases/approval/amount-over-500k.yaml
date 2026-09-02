@@ -1,0 +1,45 @@
+id: approval.amount-over-500k.requires-director
+name: 采购申请金额超过50万时必须进入总监审批
+tags:
+  - approval
+  - regression
+  - critical
+environment: test
+description: 演示 YAML DSL。请按实际系统的页面文案、URL 和测试标识调整。
+variables:
+  amount: "600000"
+steps:
+  - id: open-config 
+    action: navigate
+    path: /workflow-config
+
+  - id: open-purchase-workflow
+    action: click
+    target:
+      role: button
+      name: 采购申请
+    strategy: semantic_then_vision
+
+  - id: set-amount
+    action: fill
+    target:
+      label: 申请金额
+    value: ${amount}
+    strategy: semantic
+
+  - id: save-config
+    action: click
+    target:
+      role: button
+      name: 保存
+    strategy: semantic_then_vision
+
+  - id: expect-director-node
+    action: expect_visible
+    target:
+      text: 总监审批
+    strategy: semantic_then_vision
+
+  - id: capture-result
+    action: screenshot
+    name: approval-configured

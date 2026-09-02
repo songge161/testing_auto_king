@@ -1,0 +1,42 @@
+{
+  "name": "testing-auto-king",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-assisted, evidence-first E2E testing platform for configurable web systems.",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "auth:login": "tsx src/cli/auth-login.ts",
+    "auth:check": "tsx src/cli/auth-check.ts",
+    "auth:login:config": "tsx src/cli/auth-login.ts --profile config-admin",
+    "auth:check:config": "tsx src/cli/auth-check.ts --profile config-admin",
+    "auth:login:runner": "tsx src/cli/auth-login.ts --profile test-runner",
+    "auth:check:runner": "tsx src/cli/auth-check.ts --profile test-runner",
+    "config:inspect": "tsx src/cli/inspect-config.ts --profile config-admin",
+    "auth:inspect": "tsx src/cli/auth-inspect.ts",
+    "todo:read": "tsx src/cli/read-todos.ts",
+    "task:route": "tsx src/cli/route-oa-task.ts",
+    "vision:check": "tsx src/cli/vision-check.ts",
+    "flow:inspect": "tsx src/cli/inspect-flow.ts",
+    "validate:dsl": "tsx src/cli/validate-dsl.ts cases",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run validate:dsl"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.4",
+    "fastify": "^5.12.1",
+    "playwright": "^1.62.1",
+    "yaml": "^2.9.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.23.12",
+    "typescript": "^5.9.0"
+  }
+}

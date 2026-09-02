@@ -1,0 +1,34 @@
+{
+  "sourceField": "测试信息",
+  "environments": [
+    {
+      "id": "dev5",
+      "name": "Java Dev5",
+      "enabled": true,
+      "keywords": [
+        "dev5",
+        "java-dev5"
+      ],
+      "configUrl": "https://java-dev5.vc800.net/index.html#/config/setting",
+      "testEntryUrl": "https://java-dev5.vc800.net/index.html",
+      "runnerLoginUrl": "https://java-dev5.vc800.net/index.html#/space",
+      "runnerProbeUrl": "https://java-dev5.vc800.net/index.html#/space",
+      "runnerSuccessUrlIncludes": "#/space",
+      "runnerStorageStatePath": "secrets/auth/test-runner-state.json"
+    },
+    {
+      "id": "inv-dev",
+      "name": "inv",
+      "enabled": true,
+      "keywords": [
+        "inv-dev"
+      ],
+      "configUrl": "https://inv-dev.vc800.net//index.html#/config/setting?linkTitle=配置",
+      "testEntryUrl": "https://inv-dev.vc800.net/index.html",
+      "runnerLoginUrl": "https://inv-dev.vc800.net/index.html#/space",
+      "runnerProbeUrl": "https://inv-dev.vc800.net/index.html#/space",
+      "runnerSuccessUrlIncludes": "#/space",
+      "runnerStorageStatePath": "secrets/auth/test-runner-state_invdev.json"
+    }
+  ]
+}
